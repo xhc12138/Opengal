@@ -1,0 +1,86 @@
+flowchart TD
+    classDef reality fill:#e0f7fa,stroke:#006064,stroke-width:2px;
+    classDef ifline fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef choice fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,rx:5px,ry:5px;
+    classDef merge fill:#eceff1,stroke:#37474f,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef ending fill:#ffebee,stroke:#b71c1c,stroke-width:4px;
+
+    S01_010_2005Meet["S01_010_2005 寒冬走廊初遇"]:::reality
+    C01_020_DoorLock["C01_020_台中夜门锁抉择"]:::choice
+    S02_030_Reality_DoorClosed["S02_030_现实·门外哭泣"]:::reality
+    S02_031_IF_DoorOpen["S02_031_IF·门内守候"]:::ifline
+    M01_040_2007Album["M01_040_2007 专辑发布会"]:::merge
+    C02_050_MVLetter["C02_050_MV 情书投递"]:::choice
+    S03_060_Reality_Ignore["S03_060_现实·口袋黑洞"]:::reality
+    S03_061_IF_Accept["S03_061_IF·心意相通"]:::ifline
+    M02_070_2011WuChun["M02_070_2011 吴尊退团震动"]:::merge
+    C03_080_InjuryEvent["C03_080_2012 排练意外"]:::choice
+    S04_090_Reality_Distance["S04_090_现实·疏远沉默"]:::reality
+    S04_091_IF_Confession["S04_091_IF·医院告白"]:::ifline
+    M03_100_2013Disband["M03_100_2013 解散直播"]:::merge
+    C04_110_ScandalResp["C04_110_2018 风波回应"]:::choice
+    S05_120_Reality_Silence["S05_120_现实·沉默路人"]:::reality
+    S05_121_IF_Support["S05_121_IF·私下守护"]:::ifline
+    M04_130_2023Storm["M04_130_2023 风暴突袭"]:::merge
+    C05_140_StatementType["C05_140_2023 声明类型"]:::choice
+    S06_150_Reality_Lawyer["S06_150_现实·律师函切割"]:::reality
+    S06_151_IF_Privacy["S06_151_IF·隐私尊重"]:::ifline
+    C06_160_FinalDest["C06_160_2026 最终归宿"]:::choice
+    E01_990_RealityBE["E01_990_现实·永别安好"]:::ending
+    E02_991_IFHE["E02_991_IF·幸福相伴"]:::ending
+
+    S01_010_2005Meet --> C01_020_DoorLock
+    C01_020_DoorLock -->|选择：门外等待 | S02_030_Reality_DoorClosed
+    C01_020_DoorLock -->|选择：推门而入 | S02_031_IF_DoorOpen
+    S02_030_Reality_DoorClosed --> M01_040_2007Album
+    S02_031_IF_DoorOpen --> M01_040_2007Album
+    
+    M01_040_2007Album --> C02_050_MVLetter
+    C02_050_MVLetter -->|选择：石沉大海 | S03_060_Reality_Ignore
+    C02_050_MVLetter -->|选择：双向奔赴 | S03_061_IF_Accept
+    S03_060_Reality_Ignore --> M02_070_2011WuChun
+    S03_061_IF_Accept --> M02_070_2011WuChun
+
+    M02_070_2011WuChun --> C03_080_InjuryEvent
+    C03_080_InjuryEvent -->|选择：无意外发生 | S04_090_Reality_Distance
+    C03_080_InjuryEvent -->|选择：意外受伤 | S04_091_IF_Confession
+    S04_090_Reality_Distance --> M03_100_2013Disband
+    S04_091_IF_Confession --> M03_100_2013Disband
+
+    M03_100_2013Disband --> C04_110_ScandalResp
+    C04_110_ScandalResp -->|选择：冷处理 | S05_120_Reality_Silence
+    C04_110_ScandalResp -->|选择：共同承担 | S05_121_IF_Support
+    S05_120_Reality_Silence --> M04_130_2023Storm
+    S05_121_IF_Support --> M04_130_2023Storm
+
+    M04_130_2023Storm --> C05_140_StatementType
+    C05_140_StatementType -->|选择：法律维权 | S06_150_Reality_Lawyer
+    C05_140_StatementType -->|选择：温和回应 | S06_151_IF_Privacy
+    S06_150_Reality_Lawyer --> C06_160_FinalDest
+    S06_151_IF_Privacy --> C06_160_FinalDest
+
+    C06_160_FinalDest -->|选择：彻底切割 | E01_990_RealityBE
+    C06_160_FinalDest -->|选择：携手余生 | E02_991_IFHE
+
+    subgraph RealityLine ["现实线：遗憾与错过"]
+        S02_030_Reality_DoorClosed
+        S03_060_Reality_Ignore
+        S04_090_Reality_Distance
+        S05_120_Reality_Silence
+        S06_150_Reality_Lawyer
+    end
+
+    subgraph IFLine ["IF 线：勇气与相守"]
+        S02_031_IF_DoorOpen
+        S03_061_IF_Accept
+        S04_091_IF_Confession
+        S05_121_IF_Support
+        S06_151_IF_Privacy
+    end
+
+    linkStyle 0,1,2,3 stroke:#006064,stroke-width:2px;
+    linkStyle 4,5,6,7 stroke:#e65100,stroke-width:2px;
+    linkStyle 8,9,10,11 stroke:#006064,stroke-width:2px;
+    linkStyle 12,13,14,15 stroke:#e65100,stroke-width:2px;
+    linkStyle 16,17,18,19 stroke:#006064,stroke-width:2px;
+    linkStyle 20,21 stroke:#4a148c,stroke-width:3px;
